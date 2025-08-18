@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WMS System</title>
+    <title>WMS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url('/') }}">WMS</a>
-        </div>
-    </nav>
-
-    <main class="container">
+    <div class="container mt-4">
         @yield('content')
-    </main>
+    </div>
+
+    <script>
+        function showConfirm(message, onConfirm) {
+            if (confirm(message)) {
+                onConfirm();
+            }
+        }
+    </script>
+    @include('components.confirm')
+
 </body>
 </html>
