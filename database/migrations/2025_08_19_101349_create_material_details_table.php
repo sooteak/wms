@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('materials_details', function (Blueprint $table) {
-            $table->id();
-            $table->string('code')->unique();       // 物料编码（Excel）
-            $table->string('name');                 // 名称
-            $table->string('description')->nullable(); // 描述
-            $table->string('uom');                  // 单位（如: BAG, PCS, KG）
+        Schema::create('material_details', function (Blueprint $table) {
+            $table->id(); // 默认 id
+            $table->string('code')->unique();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('uom');
             $table->timestamps();
         });
     }

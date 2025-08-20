@@ -6,32 +6,48 @@
     <form action="{{ route('material-lists.store') }}" method="POST">
         @csrf
 
+        @if ($detail)
+            <div class="mb-3">
+                <label>Code</label>
+                <input type="text" class="form-control" value="{{ $detail->code }}" disabled>
+            </div>
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" class="form-control" value="{{ $detail->name }}" disabled>
+            </div>
+            <div class="mb-3">
+                <label>UOM</label>
+                <input type="text" class="form-control" value="{{ $detail->uom }}" disabled>
+            </div>
+
+            <input type="hidden" name="material_detail_id" value="{{ $detail->id }}">
+        @endif
+
         <div class="mb-3">
-            <label for="material_detail_id" class="form-label">Material</label>
-            <select name="material_detail_id" id="material_detail_id" class="form-control" required>
-                <option value="">-- Select Material --</option>
-                @foreach ($details as $detail)
-                    <option value="{{ $detail->id }}">{{ $detail->code }} - {{ $detail->name }}</option>
-                @endforeach
-            </select>
+            <label>Batch No</label>
+            <input type="text" name="batch_no" class="form-control @error('batch_no') is-invalid @enderror"
+                value="{{ old('batch_no') }}" required>
+            @error('batch_no')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
-            <label for="batch_no" class="form-label">Batch No</label>
-            <input type="text" name="batch_no" id="batch_no" class="form-control" required>
+            <label>Quantity</label>
+            <input type="number" name="qty" class="form-control @error('qty') is-invalid @enderror"
+                value="{{ old('qty') }}" min="1" required>
+            @error('qty')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
-        <div class="mb-3">
-            <label for="qty" class="form-label">Quantity</label>
-            <input type="number" name="qty" id="qty" class="form-control" required>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="generate_barcode" name="generate_barcode" value="1"
+                checked>
+            <label class="form-check-label" for="generate_barcode">Generate Barcode?</label>
         </div>
 
-        <div class="mb-3">
-            <label for="barcode" class="form-label">Barcode</label>
-            <input type="text" name="barcode" id="barcode" class="form-control">
-        </div>
 
-        <button type="submit" class="btn btn-success">Save</button>
-        <a href="{{ route('material-lists.index') }}" class="btn btn-secondary">Back</a>
+        <button type="submit" class="btn btn-primary">Save</button>
     </form>
 @endsection

@@ -11,20 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('materials_lists', function (Blueprint $table) {
-            $table->id();
-            // 指向 materials_details（外键，删除明细时级联删除对应库存记录）
+        Schema::create('material_lists', function (Blueprint $table) {
+            $table->id(); // 默认 id
             $table->foreignId('material_detail_id')
-                ->constrained('materials_details')
-                ->cascadeOnDelete();
+                ->constrained('material_details')
+                ->onDelete('cascade'); // 外键自动建
 
-            $table->string('batch_no');            // 批次号（要求全数字，但为保留前导0用字符串存储）
-            $table->unsignedInteger('qty');        // 数量（包数/件数）
-            $table->string('barcode')->nullable(); // 条码（用于扫码定位）
+            $table->string('batch_no');
+            $table->integer('qty');
+            $table->string('barcode')->nullable();
             $table->timestamps();
-
-            // 常用查询索引（按物料+批次查询）
-            $table->index(['material_detail_id', 'batch_no']);
         });
     }
 

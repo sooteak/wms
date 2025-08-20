@@ -1,37 +1,43 @@
 @extends('layouts.app')
 
 @section('content')
-    <h2>Edit Material List</h2>
+<h2>Edit Material List</h2>
 
-    <form action="{{ route('material-lists.update', $list->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+<form action="{{ route('material-lists.update', $list->id) }}" method="POST">
+    @csrf
+    @method('PUT')
 
-        <div class="mb-3">
-            <label for="material_detail_id" class="form-label">Material</label>
-            <select name="material_detail_id" id="material_detail_id" class="form-control" required disabled>
-                <option value="{{ $list->detail->id }}">
-                    {{ $list->detail->code }} - {{ $list->detail->name }}
-                </option>
-            </select>
-        </div>
+    <!-- Display uneditable Material Detail info -->
+    <div class="mb-3">
+        <label>Code</label>
+        <input type="text" class="form-control" value="{{ $list->detail->code }}" disabled>
+    </div>
+    <div class="mb-3">
+        <label>Name</label>
+        <input type="text" class="form-control" value="{{ $list->detail->name }}" disabled>
+    </div>
+    <div class="mb-3">
+        <label>UOM</label>
+        <input type="text" class="form-control" value="{{ $list->detail->uom }}" disabled>
+    </div>
 
-        <div class="mb-3">
-            <label for="batch_no" class="form-label">Batch No</label>
-            <input type="text" name="batch_no" id="batch_no" value="{{ $list->batch_no }}" class="form-control" required>
-        </div>
+    <!-- Editable fields -->
+    <div class="mb-3">
+        <label>Batch No</label>
+        <input type="text" name="batch_no" class="form-control" value="{{ $list->batch_no }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Quantity</label>
+        <input type="number" name="qty" class="form-control" value="{{ $list->qty }}" required>
+    </div>
 
-        <div class="mb-3">
-            <label for="qty" class="form-label">Quantity</label>
-            <input type="number" name="qty" id="qty" value="{{ $list->qty }}" class="form-control" required>
-        </div>
+    <!-- Barcode option -->
+    <div class="form-check mb-3">
+        <input type="checkbox" name="generate_barcode" value="1" class="form-check-input" id="generateBarcode"
+            {{ $list->barcode ? 'checked' : '' }}>
+        <label class="form-check-label" for="generateBarcode">Generate Barcode?</label>
+    </div>
 
-        <div class="mb-3">
-            <label for="barcode" class="form-label">Barcode</label>
-            <input type="text" name="barcode" id="barcode" value="{{ $list->barcode }}" class="form-control">
-        </div>
-
-        <button type="submit" class="btn btn-success">Update</button>
-        <a href="{{ route('material-lists.index') }}" class="btn btn-secondary">Back</a>
-    </form>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
 @endsection
