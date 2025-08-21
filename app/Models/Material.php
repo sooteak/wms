@@ -7,6 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class Material extends Model
 {
     protected $fillable = [
-        'material_code', 'name', 'spec', 'unit', 'batch_no'
+        'material_code', 'name', 'description', 'qty', 'uom'
     ];
 }

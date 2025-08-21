@@ -28,42 +28,25 @@
                 <input type="text" name="name" value="{{ $material->name }}" class="form-control" required>
             </div>
             <div class="mb-3">
-                <label class="form-label">Specification</label>
-                <input type="text" name="spec" value="{{ $material->spec }}" class="form-control">
+                <label class="form-label">Description</label>
+                <input type="text" name="description" value="{{ $material->description }}" class="form-control">
             </div>
             <div class="mb-3">
-                <label class="form-label">Unit</label>
-                <input type="text" name="unit" value="{{ $material->unit }}" class="form-control" required>
+                <label for="qty">Quantity</label>
+                <input type="number" name="qty" id="qty" class="form-control"
+                    value="{{ old('qty', $material->qty ?? 1) }}" min="1" required>
             </div>
             <div class="mb-3">
-                <label class="form-label">Batch No</label>
-                <input type="text" name="batch_no" value="{{ $material->batch_no }}" class="form-control">
+                <label class="form-label">UOM</label>
+                <input type="text" name="uom" value="{{ $material->uom }}" class="form-control" required>
             </div>
 
-            {{-- <form action="{{ route('materials.update', $material->id) }}" method="POST">
-                @csrf
-                @method('PUT')
-                <!-- your input fields -->
-
-                <button type="button" class="btn btn-primary"
-                    onclick="showConfirm('Do you want to update this material?', function() {
-            document.querySelector('form').submit();
-        });">
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"
+                    onclick="return confirm('Do you want to update this material?');">
                     Update
                 </button>
-            </form>
-            <a href="{{ route('materials.index') }}" class="btn btn-secondary">Back</a>
-        </form> --}}
-        <div class="d-flex gap-2">
-    <button type="button" class="btn btn-primary"
-        onclick="showConfirm('Do you want to update this material?', function() {
-            document.querySelector('form').submit();
-        });">
-        Update
-    </button>
-    <a href="{{ route('materials.index') }}" class="btn btn-secondary">Back</a>
-</div>
-
-
-    </div>
-@endsection
+                <a href="{{ route('materials.index') }}" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    @endsection

@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('material_code', 50)->unique();
             $table->string('name', 100);
-            $table->string('spec', 100)->nullable();
-            $table->string('unit', 10);
-            $table->string('batch_no', 50)->nullable();
+            $table->text('description')->nullable();
+            $table->integer('qty')->default(0);
+            $table->string('uom', 10);
             $table->timestamps();
         });
     }
