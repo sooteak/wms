@@ -94,6 +94,11 @@ return [
     | are secure. You should do this prior to deploying the application.
     |
     */
+    'aliases' => [
+        // 其他 alias...
+        'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
+    ],
+
 
     'cipher' => 'AES-256-CBC',
 

@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('containers', function (Blueprint $table) {
             $table->id();
-            $table->string('container_code')->unique(); // 箱子唯一编号
+            $table->string('serial_no')->unique(); // 序列号
+            $table->string('qrcode')->nullable();  // QR 码存储路径/内容
+            $table->string('location')->nullable(); // 仓库位置
+            $table->boolean('is_active')->default(true); // 是否启用
             $table->timestamps();
         });
     }
+
 
 
     /**

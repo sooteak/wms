@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Container extends Model
 {
-    protected $fillable = ['serial_no', 'qrcode'];
+    protected $fillable = ['serial_no', 'qrcode', 'location', 'is_active'];
 
     public function details()
     {
